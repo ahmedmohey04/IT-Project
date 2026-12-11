@@ -8,6 +8,13 @@ python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\act
 pip install -r requirements.txt
 python manage.py migrate
 python manage.py seed_sweets        # loads the 16 demo sweets (tiramisu, cakes, etc.)
+if seed_sweets fails then 
+python manage.py showmigrations inventory to check for migration status it should say "[  ]" which indicates empty seeding
+
+then run python manage.py makemigrations inventory 
+it act like force migration 
+
+then run seed_sweets again
 python manage.py createsuperuser    # for /admin
 python manage.py runserver          # http://localhost:8000
 ```
